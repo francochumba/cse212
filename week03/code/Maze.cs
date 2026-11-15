@@ -33,6 +33,22 @@ public class Maze
     public void MoveLeft()
     {
         // FILL IN CODE
+        if (_mazeMap.ContainsKey((_currX, _currY)))
+        {
+            var directions = _mazeMap[(_currX, _currY)];
+            if (directions[0] != true)
+            {
+                throw new InvalidOperationException("Can't go that way!");
+            }
+            else
+            {
+                _currX--;
+            }
+        }
+        else
+        {
+            throw new InvalidOperationException("Can't go that way!");
+        }
     }
 
     /// <summary>
@@ -42,6 +58,22 @@ public class Maze
     public void MoveRight()
     {
         // FILL IN CODE
+        if (_mazeMap.ContainsKey((_currX, _currY)))
+        {
+            var directions = _mazeMap[(_currX, _currY)];
+            if (directions[1] != true)
+            {
+                throw new InvalidOperationException("Can't go that way!");
+            }
+            else
+            {
+                _currX++;
+            }
+        }
+        else
+        {
+            throw new InvalidOperationException("Can't go that way!");
+        }
     }
 
     /// <summary>
@@ -51,6 +83,22 @@ public class Maze
     public void MoveUp()
     {
         // FILL IN CODE
+        if (_mazeMap.ContainsKey((_currX, _currY)))
+        {
+            var directions = _mazeMap[(_currX, _currY)];
+            if (directions[2] != true)
+            {
+                throw new InvalidOperationException("Can't go that way!");
+            }
+            else
+            {
+                _currY--;
+            }
+        }
+        else
+        {
+            throw new InvalidOperationException("Can't go that way!");
+        }
     }
 
     /// <summary>
@@ -60,6 +108,22 @@ public class Maze
     public void MoveDown()
     {
         // FILL IN CODE
+        if (_mazeMap.ContainsKey((_currX, _currY)))
+        {
+            var directions = _mazeMap[(_currX, _currY)];
+            if (directions[3] != true)
+            {
+                throw new InvalidOperationException("Can't go that way!");
+            }
+                else
+            {
+                _currY++;
+            }
+        }
+        else
+        {
+            throw new InvalidOperationException("Can't go that way!");
+        }
     }
 
     public string GetStatus()

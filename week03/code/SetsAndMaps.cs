@@ -22,7 +22,52 @@ public static class SetsAndMaps
     public static string[] FindPairs(string[] words)
     {
         // TODO Problem 1 - ADD YOUR CODE HERE
-        return [];
+        // 1st Attempt of Solution (without Set) - unfinished
+
+        // Dictionary<string, List<string>> groups = new();
+        // Dictionary<string, List<string>> pairs = new();
+
+        // foreach (string word in words)
+        // {
+        //     List<string> listedWord = new List<string>() {word};
+        //     char[] letters = word.ToCharArray();
+        //     Array.Sort(letters);
+        //     string sortedWord = new string(letters); 
+            
+        //     if (sortedWord[0] == sortedWord[1])
+        //     {
+        //         continue;
+        //     }
+
+        //     else if (groups.ContainsKey(sortedWord))
+        //     {
+        //         groups[sortedWord].Add(word);
+        //     }
+        //     else
+        //     {
+        //         groups.Add(sortedWord, listedWord);
+        //     }
+        // }
+
+        HashSet<string> set = words.ToHashSet();
+        List<string> pairs = new List<string> ();
+        foreach (string word in set)
+        {    
+            if (word[0] >= word[1])
+            {
+                continue;
+            }
+            
+            string reversedWord = $"{word[1]}{word[0]}";
+
+            if (set.Contains(reversedWord))
+            {
+                pairs.Add($"{word} & {reversedWord}");
+            }
+
+        }
+
+        return pairs.ToArray();;
     }
 
     /// <summary>
@@ -42,6 +87,16 @@ public static class SetsAndMaps
         foreach (var line in File.ReadLines(filename))
         {
             var fields = line.Split(",");
+            string degree = fields[3];
+            if (!degrees.ContainsKey(degree))
+            {
+                degrees.Add(degree, 1);
+            }
+            else
+            {
+                degrees[degree]++;
+            }
+
             // TODO Problem 2 - ADD YOUR CODE HERE
         }
 
@@ -66,8 +121,53 @@ public static class SetsAndMaps
     /// </summary>
     public static bool IsAnagram(string word1, string word2)
     {
-        // TODO Problem 3 - ADD YOUR CODE HERE
-        return false;
+        var letters1 = new Dictionary<char, int>();
+        var letters2 = new Dictionary<char, int>();
+        string cleanWord1 = word1.ToLower().Replace(" ", "");
+        string cleanWord2 = word2.ToLower().Replace(" ", "");
+
+        foreach(char letter in cleanWord1)
+        {
+            if (!letters1.ContainsKey(letter))
+            {
+                letters1.Add(letter, 1);
+            }
+            else
+            {
+                letters1[letter]++;
+            }
+        }
+
+        foreach(char letter in cleanWord2)
+        {
+            if (!letters2.ContainsKey(letter))
+            {
+                letters2.Add(letter, 1);
+            }
+            else
+            {
+                letters2[letter]++;
+            }
+        }
+        
+        if (letters1.Count() != letters2.Count())
+            {
+                return false;
+            }
+
+        foreach(char letter in letters1.Keys)
+        {
+            
+            if (!letters2.ContainsKey(letter) || letters1[letter] != letters2[letter])
+            {
+                return false;
+            }
+            else
+            {
+                ;
+            }
+        }
+        return true;
     }
 
     /// <summary>
@@ -101,6 +201,14 @@ public static class SetsAndMaps
         // on those classes so that the call to Deserialize above works properly.
         // 2. Add code below to create a string out each place a earthquake has happened today and its magitude.
         // 3. Return an array of these string descriptions.
-        return [];
+
+        List<string> results = new List<string> ();
+        foreach (var feature in featureCollection.features)
+        {
+            string result = $"{feature.properties.Place} - Mag {feature.properties.Mag}";
+            results.Add(result);
+        }
+
+        return results.ToArray();
     }
 }
