@@ -33,6 +33,20 @@ public class LinkedList : IEnumerable<int>
     public void InsertTail(int value)
     {
         // TODO Problem 1
+        Node newNode = new(value);
+
+        if (_head is null)
+        {
+            _head = newNode;
+            _tail = newNode;
+        }
+
+        else
+        {
+            newNode.Prev = _tail; // Connect new node to the previous head
+            _tail.Next = newNode; // Connect the previous head to the new node
+            _tail = newNode; // Update the head to point to the new node
+        }
     }
 
 
@@ -53,8 +67,8 @@ public class LinkedList : IEnumerable<int>
         // will be affected.
         else if (_head is not null)
         {
-            _head.Next!.Prev = null; // Disconnect the second node from the first node
-            _head = _head.Next; // Update the head to point to the second node
+            _head.Next!.Prev = null; 
+            _head = _head.Next; 
         }
     }
 
@@ -65,6 +79,17 @@ public class LinkedList : IEnumerable<int>
     public void RemoveTail()
     {
         // TODO Problem 2
+        if (_head == _tail)
+        {
+            _head = null;
+            _tail = null;
+        }
+
+        else if (_head is not null)
+        {
+            _tail.Prev!.Next = null; 
+            _tail = _tail.Prev;
+        }
     }
 
     /// <summary>
@@ -109,6 +134,37 @@ public class LinkedList : IEnumerable<int>
     public void Remove(int value)
     {
         // TODO Problem 3
+        Node? current = _head;
+
+        while (current != null)
+        {
+            if (_head == _tail && current.Data == value)
+            {
+                _head = null;
+                _tail = null;
+                break;
+            }
+            else if (current == _head && current.Data == value)
+            {
+                _head.Next?.Prev = null; 
+                _head = _head.Next;
+                break;
+            }
+            else if (current != _head && current != _tail && current.Data == value)
+            {           
+                current.Next.Prev = current.Prev; 
+                current.Prev.Next = current.Next; 
+                break;
+            }
+
+            else if (current == _tail && current.Data == value)
+            {
+                _tail.Prev?.Next = null; 
+                _tail = _tail.Prev;
+                break;
+            }
+            current = current.Next;
+        }
     }
 
     /// <summary>
@@ -117,6 +173,17 @@ public class LinkedList : IEnumerable<int>
     public void Replace(int oldValue, int newValue)
     {
         // TODO Problem 4
+        Node? current = _head;
+
+        while (current != null)
+        {
+            if (current.Data == oldValue)
+            {
+                current.Data = newValue;
+
+            }
+            current = current.Next;
+        }
     }
 
     /// <summary>
@@ -147,7 +214,17 @@ public class LinkedList : IEnumerable<int>
     public IEnumerable Reverse()
     {
         // TODO Problem 5
-        yield return 0; // replace this line with the correct yield return statement(s)
+
+        var current = _tail;
+
+        while (current is not null)
+        {
+            yield return current.Data;
+            current = current.Prev; // Go backward in the linked list
+        }
+    
+
+        
     }
 
     public override string ToString()
