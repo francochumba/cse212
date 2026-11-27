@@ -175,12 +175,42 @@ public static class Recursion
         // to initialize the currPath list.
         if (currPath == null) {
             currPath = new List<ValueTuple<int, int>>();
+            currPath.Add((x, y));
         }
+
+        if (maze.IsEnd(x, y))
+        {
+            results.Add(currPath.AsString());
+            return;
+        }
+        
+        var right = (+1, 0);
+        var left = (-1, 0);
+        var up = (0, -1);
+        var down = (0, +1);
+
+        List<(int, int)> moves = new List<(int, int)> {right, left, up, down};
+
+        for (var i = 0; i < moves.Count; i++)
+        {
+            var newX = x + moves[i].Item1;
+            var newY = y + moves[i].Item2;
+
+            if (maze.IsValidMove(currPath, newX, newY))
+            {   
+
+                currPath.Add((newX, newY));
+                SolveMaze(results, maze, newX, newY, currPath);
+                currPath.RemoveAt(currPath.Count - 1);
+            }
+        }
+
         
         // currPath.Add((1,2)); // Use this syntax to add to the current path
 
         // TODO Start Problem 5
         // ADD CODE HERE
+
 
         // results.Add(currPath.AsString()); // Use this to add your path to the results array keeping track of complete maze solutions when you find the solution.
     }
