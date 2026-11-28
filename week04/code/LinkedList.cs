@@ -146,7 +146,7 @@ public class LinkedList : IEnumerable<int>
             }
             else if (current == _head && current.Data == value)
             {
-                _head.Next?.Prev = null; 
+                _head.Next.Prev = null; 
                 _head = _head.Next;
                 break;
             }
@@ -159,7 +159,7 @@ public class LinkedList : IEnumerable<int>
 
             else if (current == _tail && current.Data == value)
             {
-                _tail.Prev?.Next = null; 
+                _tail.Prev.Next = null; 
                 _tail = _tail.Prev;
                 break;
             }
